@@ -1,0 +1,33 @@
+'PAIR_NUMBER' => [ '3' ],
+  ...
+'ACBL_SCORE_CALC_MASTER_POINTS' => [ 
+	{ 'TYPE' => 'Event',
+	  'MASTER_POINT_TYPE' => [ 'Black' ],
+	  'MASTER_POINTS_AWARDED' => [ '1.06' ],
+		}
+	{ 'TYPE' => 'Event',
+	  'MASTER_POINT_TYPE' => [ 'Red' ],
+	  'MASTER_POINTS_AWARDED' => [ '1.06' ]
+		}
+],
+PARTICIPANTS => [
+	{
+		PAIR => {
+			PAIR_NUMBER => ['1'],
+			DIRECTION   => ['NS'],
+			PLAYER	  => [
+				{ PLAYER_NAME => ['last, first'], 
+									NATIONAL_ID_NUMBER => ['1782185'], ... },
+			   	 ...
+			]
+		}
+	}
+]
+
+ACBL_SCORE_CALC_MASTER_POINTS => [
+	{ MASTER_POINTS_AWARDED => ['1.06'], 
+			MASTER_POINT_TYPE => ['Black'], 
+			TYPE => 'Event' },
+	...
+]
+

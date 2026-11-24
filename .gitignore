@@ -1,0 +1,36 @@
+# Editor backup files
+*~
+*.bak
+*.tmp
+
+# Vim / Emacs / VSCode swap files
+*.swp
+*.swo
+*.swx
+.#*
+
+# OS junk
+Thumbs.db
+
+# Spreadsheet output
+# *.xlsx
+*.xls
+
+# Abandoned ACBL HTML/JSON reconstruction experiments
+ACBLmerge*
+ACBLJson*
+ACBLLive*
+
+# Lead-Solver 
+ACBLmerge*
+/Lead-Solver
+dds*
+
+# execution log files
+*logfile*
+
+# aborted python readURL attempts
+*.py
+
+# security for embedded passwords
+config.pl

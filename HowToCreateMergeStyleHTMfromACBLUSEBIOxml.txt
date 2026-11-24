@@ -1,0 +1,100 @@
+How to take a New Deal club ACBL USEBIO xml file and create a game report similar to that produced by ACBLmerge.
+
+Use a program derived from rg.pl to operate on the JSON equivalent to the USEBIO xml file. (Convert 
+xml to json via an online converter.)
+
+ACBLJsonToTXT.pl <json file>  
+	creates pbn file with only 3 hands.  Use BridgeComposer to autofill the 4th hand, then DD, then save; then save as PDF.
+	creates TXT file similar to that produced by rg.pl (needs PLINFOaddnums.csv for player names from player numbers, since
+		players frequently use avatar names on BBO.  ACBL player nums are accurate, otherwise no award.
+
+example output:
+C: ACBLJsonToTXT.pl TOURNAMENT-9139-1597780834.json
+evt{'EVENT_DESCRIPTION'} = #9139 Mid-Valley 299er Tue 1:00
+starthour = 1 MAE = A
+
+        Producing TXT file 200818AB.TXT
+is not Howell
+filling in pair_id 1N pnums: 5189330, 7766599  ACBL? found : Jo Ann Harp & Joyce Judy
+filling in pair_id 1E pnums: 8024308, 2310457  ACBL? found : Neil Khaner & Judith Barr
+filling in pair_id 2N pnums: 8011346, 5316693  ACBL? found : Misty Weber & Connie Burdick
+filling in pair_id 2E pnums: 2173530, 2173654  ACBL? found : Kevin Campbell & Mary Marsh-King
+filling in pair_id 3N pnums: 8638691, 9103953  ACBL? found : Patricia Summerton & Cindy Milligan
+filling in pair_id 3E pnums: 5782546, 7324898  ACBL? found : Linnea Nukasovich & Sandi Laroche
+filling in pair_id 4N pnums: 1130862, 9050353  ACBL? found : Michael Keeney & Laurie Naemura
+filling in pair_id 4E pnums: 5161746, 5109523  ACBL? found : Kathleen Petrucela & Mary Moore
+filling in pair_id 5N pnums: 2173603, 1810960  ACBL? found : Sue Raines & Susan Hall
+filling in pair_id 5E pnums: 5924979, 9937196  ACBL? found : Rachel Frame & Kathleen McCrossin
+filling in pair_id 6N pnums: 5782708, 9605428  ACBL? found : Michael Sailor & Debra Vanover
+filling in pair_id 6E pnums: 5939186, 7236670  ACBL? found : Penny Storry & Judie Rubert
+filling in pair_id 7N pnums: 2173751, 2173700  ACBL? found : Jane Lackey & Nick Warden
+filling in pair_id 7E pnums: 1810936, 4166655  ACBL? found : Cheri Galvin & Janie Peery
+filling in pair_id 8N pnums: 5162645, 3817466  ACBL? found : Jackie Grattan & Vickie Poole
+filling in pair_id 8E pnums: 7564333, 8493324  ACBL? found : Dolly Howe & Wendi Wolfard
+filling in pair_id 9N pnums: 8010927, 3334473  ACBL? found : Susan Ford & Lorna Glubb
+filling in pair_id 9E pnums: 5934370, 5959799  ACBL? found : Ali Amory & Carl Scheffler
+PAIRS IN STRAT A=9/B=6/C=3 MP_LIMITS>301/116/49 BAROMETER/MITCHELL
+
+        Producing PBN file 200818A.pbn
+
+Now create the header files for the HTM output files, using the -ih ACBLmerge option.  Create these files from
+C:\ACBLmerge\HTM_Files
+	SECTION0MASTER.HTM
+	SECTIONAMASTER.HTM
+	SECTIONBMASTER.HTM
+
+cp /cygdrive/c/ACBLmerge/HTM_files/SECTION*MASTER.HTM .	
+Then cp SECTION0MASTER.HTM 200817EA_ihSCN0.HTM, then edit that file and subst the EVENT> string for EEEEEE
+and the DATE> string for DDDDDD.  Add this "-ih 200817EA_ihSCN0.HTM" to the command below.
+
+Now operate on the TXT file with a pl program derived from ACBLmerge.pl.  Use the pbn file just produced, and 
+substitute the ACBL-USEBIO-converted-to-json file for the BWS data source.  (Include the BBO_MOVIE as the "hand_viewer" argument.)
+- requires local versions of: dds.dll, ddsolver.exe; <Lead-Solver> folder; ACBLmergeCommon.css/.js; ACBLmergeLogo.png; ACBLmergePairs.css/.js
+	if running on H: drive instead of C:
+
+- Creates .HTM game summary; .JSON file for updateDB.pl; plus.pbn for use with DDS.
+
+Example commands:
+
+ACBLJsonToHTML.pl -h 200831E.pbn -o 200831EA.HTM -pdf 200831E.pdf -dd -r 200831EA.TXT -w -tm -dm 200831EA.json -jsonin TOURNAMENT-1121-1598924821.json -mp -fs -as -t "Mon Eve 99ers" -ih 200831EA_ihSCN0.HTM" 
+ACBLJsonToHTML.pl -h 200827A.pbn -o 200827AA.HTM -pdf 200827A.pdf -dd -r 200827AA.TXT -w -tm -dm 200827AA.json -jsonin TOURNAMENT-3668-1598558361.json -mp -fs -as -t "Thu Aft Open Pairs" -ih 200827AA_ihSCN0.HTM" 
+ACBLJsonToHTML.pl -h 200824E.pbn -o 200824EA.HTM -pdf 200824E.pdf -dd -r 200824EA.TXT -w -tm -dm 200824EA.json -jsonin TOURNAMENT-5482-1598320192.json -mp -fs -as -t "Mon Eve 99ers" -ih 200824EA_ihSCN0.HTM" 
+ACBLJsonToHTML.pl -h 200820A.pbn -o 200820AA.HTM -pdf 200820A.pdf -dd -r 200820AA.TXT -w -tm -dm 200820AA.json -jsonin TOURNAMENT-6584-1597953513.json -mp -fs -as -t "Thu Aft Open Pairs" -ih 200820AA_ihSCN0.HTM" 
+ACBLJsonToHTML.pl -h 200825A.pbn -o 200825AA.HTM -pdf 200825A.pdf -dd -r 200825AA.TXT -w -tm -dm 200825AA.json -jsonin TOURNAMENT-7022-1598385666.json -mp -fs -as -t "Tues Aft Open Pairs" -ih 200825AA_ihSCNA.HTM" 
+ACBLJsonToHTML.pl -h 200825A.pbn -o 200825AB.HTM -pdf 200825A.pdf -dd -r 200825AB.TXT -w -tm -dm 200825AB.json -jsonin TOURNAMENT-7023-1598385738.json -fs -mp -as -t "Tues Aft 299er Pairs" -ih 200825AB_ihSCNB.HTM
+ACBLJsonToHTML.pl -h 200817E.pbn -o 200817EA.HTM -pdf 200817E.pdf -dd -r 200817EA.TXT -w -tm -dm 200817EA.json -jsonin TOURNAMENT-8101-1597715370.json -mp -fs -as -t "Mon Eve 99ers" -ih 200817EA_ihSCN0.HTM" 
+ACBLJsonToHTML.pl -h 200818A.pbn -o 200818AA.HTM -pdf 200818A.pdf -dd -r 200818AA.TXT -w -tm -dm 200818AA.json -jsonin TOURNAMENT-9138-1597780840.json -mp -fs -as -t "Tues Aft Open Pairs" -ih 200818AA_ihSCNA.HTM" 
+ACBLJsonToHTML.pl -h 200818A.pbn -o 200818AB.HTM -pdf 200818A.pdf -dd -r 200818AB.TXT -w -tm -dm 200818AB.json -jsonin TOURNAMENT-9139-1597780834.json -mp -fs -as -t "Tues Aft 299er Pairs" -ih 200818AB_ihSCNB.HTM" 
+
+Output samples: 
+
+H: ACBLJsonToHTML.pl  -h 200825A.pbn -o 200825AA.HTM -pdf 200825A.pdf -dd -r 200825AA.TXT -w -tm -dm 200825AA.json -jsonin TOURNAMENT-7022-1598385666.json -as -t "Tues Aft Open Pairs" -fs -mp -ih yadda
+Electronic scoring file contains sections: A
+Creating HTML file: 200825AA.HTM
+Creating JSON file: 200825AA.json
+Creating PBN+ file: 200825AAplus.pbn
+
+H:ACBLJsonToHTML.pl  -h 200825A.pbn -o 200825AB.HTM -pdf 200825A.pdf -dd -r 200825AB.TXT -w -tm -dm 200825AB.json -jsonin TOURNAMENT-7023-1598385738.json -as -t "Tues Aft 299er Pairs" -fs -mp -ih yadda
+Electronic scoring file contains sections: B
+Creating HTML file: 200825AB.HTM
+Creating JSON file: 200825AB.json
+Creating PBN+ file: 200825ABplus.pbn
+
+H:-h 200817E.pbn -o 200817EA.HTM -pdf 200817E.pdf -dd -r 200817EA.TXT -w -tm -dm 200817EA.json -jsonin TOURNAMENT-8101-1597715370.json -as -t "Mon Eve 99ers" -fs -mp -ih yadda
+Electronic scoring file contains sections: A
+Creating HTML file: 200817EA.HTM
+Creating JSON file: 200817EA.json
+Creating PBN+ file: 200817EAplus.pbn
+
+H:-h 200818A.pbn -o 200818AA.HTM -pdf 200818A.pdf -dd -r 200818AA.TXT -w -tm -dm 200818AA.json -jsonin TOURNAMENT-9138-1597780840.json -as -t "Tues Aft Open Pairs" -fs -mp -ih yadda
+Electronic scoring file contains sections: A
+Creating HTML file: 200818AA.HTM
+Creating JSON file: 200818AA.json
+Creating PBN+ file: 200818AAplus.pbn
+
+H:-h 200818A.pbn -o 200818AB.HTM -pdf 200818A.pdf -dd -r 200818AB.TXT -w -tm -dm 200818AB.json -jsonin TOURNAMENT-9139-1597780834.json -as -t "Tues Aft 299er Pairs" -fs -mp -ih yadda
+Electronic scoring file contains sections: B
+Creating HTML file: 200818AB.HTM
+Creating JSON file: 200818AB.json
+Creating PBN+ file: 200818ABplus.pbn
+

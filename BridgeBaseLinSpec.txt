@@ -1,0 +1,64 @@
+TCG format
+
+<a href="https://www.bridgebase.com/tools/handviewer.html?
+lin=pn|Shirley Scofield,Walter Thies,Judith Kleen,Joyce Judy|
+st||
+md|4SKJ7HQ86D43CQ9743,SAQ854HT42DQ965CA,S9HAK53DT82CKJT86,|
+rh||
+ah|Board 2|
+sv|n|
+mb|p|
+mb|p|
+mb|1S|
+mb|2C|
+mb|2S|
+mb|3C|
+mb|3S|
+mb|p|
+mb|p|
+mb|p|
+pc|HA|
+ ...  
+mc|8|"
+>   A5-Kleen-Scofield vs A11-Judy-Thies
+</a>
+
+
+
+Live for Club format
+
+https://www.bridgebase.com/tools/handviewer.html?
+n=cj98762dt54s4hjt5&
+s=ct54dkj76sqjt763h&
+e=ckq3dq83s92hk8432&
+w=cada92sak85haq976&
+d=E&  DEALER:[N,E,S,W]
+v=n&  VUL:[o or '-',n,e,b]
+b=2&  BOARD
+a=4hppp&  AUCTION (or use a=4he, which suppresses the PPP)
+tbt=y& NEXT button steps by trick; =n step by card  
+p=    PLAY
+{     ANNOTATION
+<p>
+<a href='https://my.acbl.org/club-results/details/745207'>Live for Clubs</a>
+</p>
+<p>
+<b>Event:</b>
+ Wednesday Afternoon Pairs, March 15,2023
+</p>
+<p>
+<p>
+<b>Optimal Contract:</b>
+Par: -1510 7!H-EW
+</p>
+<b>Double Dummy N/S:</b>
+!C6 !D4 !H0 !S4 NT1
+<b>Double Dummy E/W:</b>
+1!C 3!D 7!H 2!S 6NT
+</p>
+}
+sq&    FIRST CARD PLAYED (OL)
+nn= Michael Sailor&
+sn= Eva Bodyfelt&
+en= Susan Ford&
+wn= Pat Summerton&
