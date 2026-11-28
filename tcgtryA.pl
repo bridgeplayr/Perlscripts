@@ -95,6 +95,8 @@ my $EXIT_NEED_32_BIT_PERL_ERR = -22;
 (my $bname = $0)      =~ s/.*[\\\/]//;
 (my $SCRIPTPATH = $0) =~ s/[^\\\/]*$//;
 
+$rating = 'Regular'; # default in TCG .htm file
+
 my %ratingName; # translate XML <EVENT_RATING> ->#<- </EVENT_RATING> to string
 $ratingName{68} = 'Silver Linings Week';
 $ratingName{69} = 'Club Appreciation Week';
@@ -125,7 +127,7 @@ if ( scalar(@ARGV) == 0 ) {
   
   warn << "DONE";
 
-  Usage: $bname -p -d htmlfile(s)
+  Usage: $bname -p -d -r rating htmlfile(s) 
 
   htmlfile  : HTML file produced by TCG
     
@@ -137,6 +139,7 @@ if ( scalar(@ARGV) == 0 ) {
 
 	-d flag for diagnostic msgs
 
+	-r Game Rating
 DONE
 
   exit($EXIT_NOT_GAMEFILE);
@@ -184,15 +187,13 @@ while (@sortedhtmlfiles) {
 my $ACBLGameRating = '';
 # replacing these next 2 queries by examining the associated xml file, or by
 # previewing the .html input file for the rating, open/ltd status, and bonus tables
-# if (!$opt_r) {
-# 	print "Enter this game's ACBL 'Rating' after viewing  https://my.acbl.org/club-results/277004\n";
-# 	my $keyboard = \*STDIN ;
-# 	$ACBLGameRating = <STDIN>;
-# } else {
-# 	$ACBLGameRating = $opt_r ;
-# }
-
-$ACBLGameRating = $opt_r  if $opt_r;
+if (!$opt_r) {
+ 	print "Enter this game's ACBL 'Rating' after viewing  https://my.acbl.org/club-results/277004\n";
+ 	my $keyboard = \*STDIN ;
+ 	$ACBLGameRating = <STDIN>;
+} else {
+ 	$ACBLGameRating = $opt_r ;
+}
 
 my $bonusTables;
 if (!$opt_b) {
@@ -289,7 +290,9 @@ print "\ngmid=$gameid, date=$date, BBOid=$BBOGameNo\n";
 
 		}
 		#debug
-		print "\tSectn:$sectionName rating#=$xmlratingnum => $ACBLGameRating; tables=",ceil($nPairs/2),"; XMLbonus=$bonusTables\n"; 
+		print "\tSectn:$sectionName rating#=$xmlratingnum => $ACBLGameRating; tables=",
+					ceil($nPairs/2),
+					"; XMLbonus=$bonusTables\n"; 
 
 	} else { # if no xml, gotta acquire event info in the Detour via the htmlfile preview
 		$needDetour = 1;
@@ -297,7 +300,7 @@ print "\ngmid=$gameid, date=$date, BBOid=$BBOGameNo\n";
 
 		###########
 		# !!Detour!!
-		# open the TCG results file to get open/ltd + bonusTables if sectn=B
+		# open the TCG results file to get rating, open/ltd + bonusTables if sectn=B
 		# which helps only if you're processing both open+ltd together
 		###########
 		my $tblcnt = 0; # need local version, so we can add NS+EW pairs
@@ -320,6 +323,11 @@ print "\ngmid=$gameid, date=$date, BBOid=$BBOGameNo\n";
 			if ( m/PAIRS IN STRAT A=(\d+)/ ) {
 				$tblcnt += $1; # accumulate NW + EW pairs
 			}
+			# must add this because we have no xml file to read and 
+			# no $opt_r provided
+			if ( !$opt_r && m/\|RATING&gt;(\w+)\|/ ) {
+				$ACBLGameRating= $1;
+			}
 		}
 		${$event{'sections'}}[0] = $sectionName ;
 		$tableCount{$gameid}{$sectionName} = $tblcnt/2;
@@ -330,7 +338,7 @@ print "\ngmid=$gameid, date=$date, BBOid=$BBOGameNo\n";
 
 #debug
 		# prints only if no xmlfile found
-		print "\thtmlbonus=$tableCount{$gameid}{$sectionName}; Open/Ltd=$isOpen; section=${$event{'sections'}}[0]\n" ; 
+		print "\thtmlbonus=$tableCount{$gameid}{$sectionName}; Open/Ltd=$isOpen; section=${$event{'sections'}}[0]\n" ;
 
 	}
 	# next if $gameid eq "200802A" ; # combined two open sections game not comprehended by this program
