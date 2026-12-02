@@ -8,16 +8,17 @@ The “this should be easy” Perl-repository prequel
 	I had already created .gitignore and config.pl. The intended design was
 	straightforward:
 
-	keep credentials in config.pl; 
+		keep credentials in config.pl; 
 
-	exclude config.pl from Git; 
+		exclude config.pl from Git; 
 
-	have each script load it through the existing %ps%/$ps environment variable; 
+		have each script load their credentials through the existing %ps%/$ps
+		environment variable; 
 
-	store FTP and database settings in the returned configuration hash; 
+		store FTP and database settings in the returned configuration hash; 
 
-	test one representative, important script, tcgtryA.pl, before applying the
-	pattern throughout the library or creating the repository.
+		test one representative, important script, tcgtryA.pl, before applying the
+		pattern throughout the library or creating the repository.
 
 1. We separated credentials from tcgtryA.pl
 
@@ -56,10 +57,11 @@ The “this should be easy” Perl-repository prequel
 "Client does not support authentication protocol requested by server; consider
 upgrading MySQL client"
 
-	The database name was still correct. The problem was not a new schema, a typo
-	in config.pl, or the password-loading logic. It was an authentication-protocol
-	mismatch between the newer SiteGround MySQL account and the old client library
-	used by Perl.  [AI conclusion.  I had no clue.]
+	The database name was still correct. The problem was not a new schema, a
+	typo in config.pl, or the password-loading logic. It was an
+	authentication-protocol mismatch between the newer SiteGround MySQL account
+	and the old client library used by Perl.  [This was an AI deduction.  I had 
+	no clue.]
 
 3. The solution was to build a modern 64-bit Perl/MySQL stack
 
@@ -110,7 +112,7 @@ upgrading MySQL client"
 
 	With that, the notorious 32-bit Perl restriction ceased to be an inherent BWS
 	requirement. It was a consequence of the particular Microsoft ODBC mechanism
-	ACBLmerge had historically used to read BWS files.  And that was the
+	that ACBLmerge had historically used to read BWS files.  And that was the
 	liberation.
 
 	--> #2 Modifications to ACBLmerge.pl <--
@@ -168,10 +170,10 @@ upgrading MySQL client"
 
 	Installing it uncovered old/new Perl cross-contamination failures:
 
-	although the new Strawberry interpreter was running;
-	CPAN was reading and downloading through old C:\Perl\cpan settings;
-	builds initially invoked old C:\Perl\site\bin\dmake.exe;
-	dmake then failed while attempting to execute the Windows rem command.
+	Although the new Strawberry interpreter was running, CPAN was reading and
+	downloading through old C:\Perl\cpan settings, and builds initially invoked
+	old C:\Perl\site\bin\dmake.exe.  dmake then failed while attempting to
+	execute the Windows rem command.
 
 	We gave Strawberry 5.42 its own CPAN configuration and changed both CPAN
 	build commands:
@@ -192,21 +194,22 @@ upgrading MySQL client"
 
 6. Then an old friend appeared: MyFTP.pm
 
-	 The next compile check could not locate MyFTP.pm.
+	The next ACBLmerge.pl compile check could not locate MyFTP.pm.
 
-	That was not a CPAN module. It was our custom subclass of Net::FTP, created
-	during the earlier FTP adventure because Net::FTP did not provide the lcd
-	behavior my scripts required. The module preserves the ordinary FTP
-	operations while maintaining a local-directory sidecar used by get and put.
-	Our earlier work had established that this custom module worked successfully.
+	That was not a CPAN module. It was 'our' custom subclass of Net::FTP,
+	created during earlier FTP (mis)adventure because Net::FTP did not provide
+	the lcd cmd behavior my scripts required. The new module preserves the
+	ordinary FTP operations while maintaining a local-directory sidecar used by
+	get and put.  Our earlier work had established that this custom module
+	worked successfully.
 
 	Its only copy was hiding here:
 
 	C:\strawberry\perl\site\lib\MyFTP.pm
 
 	We copied the known-good module into the new Strawberry 5.42 site\lib, plus
-	copied it to my Perlscripts directory with all of my Perl scripts.  It will
-	be part of the Git repo.
+	copied it to my Perlscripts directory with all of my Perl scripts.  (It will
+	be part of the Git repo.)
 
 	This also established an important repository requirement: MyFTP.pm is project
 	source code and should be preserved in the future Perl-scripts repository,
@@ -223,8 +226,8 @@ upgrading MySQL client"
 
 	The script completed with no error messages.
 
-	(Sanity check: I confirmed that config.pl really did contain the ->new<- SiteGround MySQL
-	username and password.)
+	(Sanity check: I confirmed that config.pl really did contain the ->new<-
+	SiteGround MySQL username and password.)
 
 Where we stand now
 
@@ -312,25 +315,3 @@ Easy. 😄
 	Perl/MySQL platform.
 
 
-#2 Modifications to ACBLmerge.pl
-sub readBWS {
-  # Read Bridgemate / BridgePad / BridgeScorer BWS file.
-...
-
-WAS:	if ($^O eq 'MSWin32') {
-IS:   if (0 && $^O eq 'MSWin32') { # suppress this branch
-
-sub mdbReadTable {
-  # Read a table from a JET database using mdb-export program of mdbtools package.
-...
-INSERTED 3 lines:  
-	if ($^O eq 'darwin') {
-    # On Mac, first check for mdb-export in the Mac OS X specific directory, otherwise
-    # hope it is somewhere on the system search path.
-    $mdbname = $MAC_OS_X_PATH . $mdbname if -x ($MAC_OS_X_PATH . $mdbname);
-  }
-> elsif ($^O eq 'MSWin32') {
->    $mdbname = 'C:/Tools/mdbtools/mdb-export.exe';
->	} 
-
-	It doesn't get much easier than this...

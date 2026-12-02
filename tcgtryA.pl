@@ -95,8 +95,6 @@ my $EXIT_NEED_32_BIT_PERL_ERR = -22;
 (my $bname = $0)      =~ s/.*[\\\/]//;
 (my $SCRIPTPATH = $0) =~ s/[^\\\/]*$//;
 
-$rating = 'Regular'; # default in TCG .htm file
-
 my %ratingName; # translate XML <EVENT_RATING> ->#<- </EVENT_RATING> to string
 $ratingName{68} = 'Silver Linings Week';
 $ratingName{69} = 'Club Appreciation Week';
@@ -191,6 +189,7 @@ if (!$opt_r) {
  	print "Enter this game's ACBL 'Rating' after viewing  https://my.acbl.org/club-results/277004\n";
  	my $keyboard = \*STDIN ;
  	$ACBLGameRating = <STDIN>;
+ 	$opt_r = chomp($ACBLGameRating) ;
 } else {
  	$ACBLGameRating = $opt_r ;
 }
